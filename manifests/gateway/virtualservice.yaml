@@ -1,0 +1,23 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app
+  namespace: default
+spec:
+  hosts:
+    - "sample-app"
+    - "*"
+  gateways:
+    - istio-system/main-gateway
+    - mesh
+  http:
+    - route:
+        - destination:
+            host: sample-app
+            port:
+              number: 80
+      retries:
+        attempts: 3
+        perTryTimeout: 2s
+        retryOn: "5xx,reset,connect-failure"
+      timeout: 10s

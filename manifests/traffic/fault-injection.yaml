@@ -1,0 +1,22 @@
+# Fault Injection - simulate failures for resilience testing
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app-fault
+  namespace: default
+spec:
+  hosts:
+    - sample-app
+  http:
+    - fault:
+        delay:
+          percentage:
+            value: 10
+          fixedDelay: 3s
+        abort:
+          percentage:
+            value: 5
+          httpStatus: 503
+      route:
+        - destination:
+            host: sample-app
